@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Proposal Coco Final ❤️</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ffd6e8, #fff);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box {
+    text-align: center;
+    z-index: 2;
+}
+h1 { margin-bottom: 30px; }
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#yes { background: #ff4d88; color: white; margin-right: 20px; }
+#no {
+    position: absolute;
+    background: #ccc;
+    pointer-events: none;
+}
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="content">
+    <h1>Ma Coco, mon cœur d'amour que j'aime à la folie ❤️ me ferais-tu l'honneur d'être ma fiancée ? 💍</h1>
+    <button id="yes">Oui</button>
+    <button id="no">Non</button>
+</div>
+
+<audio id="music" src="https://www.dropbox.com/scl/fi/j9vs515822hbqmcr0640x/musique-cocoww.mp3?rlkey=hdk1j9sshtwn7693r2zszr500&st=m4vyfoyi&dl=1" preload="auto"></audio>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const content = document.getElementById('content');
+const music = document.getElementById('music');
+
+// Animation du bouton Non
+document.addEventListener('mousemove', (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(e.clientX - (rect.x + rect.width/2), e.clientY - (rect.y + rect.height/2));
+    if(distance < 100){
+        noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    }
+});
+
+// Création des cœurs
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+let heartsStarted = false;
+yesBtn.addEventListener('click', () => {
+    // Lancer la musique
+    music.play();
+
+    // Message d'excuse + message final
+    content.innerHTML = `
+        <h1>Coco, avant tout, je veux te dire pardon 💌</h1>
+        <p style="font-size:18px; max-width:600px; margin:0 auto;">
+        Pardon pour les moments où j’ai pu te blesser, même sans le vouloir, pardon pour les fois où ton petit cœur a souffert à cause de moi.<br>
+        J’ai pris le temps de réfléchir, de comprendre mes erreurs, et surtout de comprendre à quel point tu comptes pour moi.<br>
+        Je sais aujourd’hui ce que je veux : te respecter et faire en sorte que tu te sentes aimée et heureuse avec moi.<br>
+        Je ne promets pas d’être parfait, mais je te promets d’apprendre, de faire mieux, et de ne plus jamais te faire de mal.<br>
+        Parce que je veux avancer avec toi, grandir avec toi, et finir ma vie à tes côtés.<br><br>
+        Chaque seconde avec toi est magique ✨ Mon amour pour toi est infini, et je veux passer tous mes jours à te rendre heureuse 🌸 — pour toujours ton keke qui t'aime 💕
+        </p>
+    `;
+
+    // Lancer les cœurs
+    if(!heartsStarted){
+        heartsStarted = true;
+        const heartInterval = setInterval(createHeart, 200);
+        setTimeout(() => clearInterval(heartInterval), 5000);
+    }
+});
+</script>
+
+</body>
+</html>
